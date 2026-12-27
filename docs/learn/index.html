@@ -4,20 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KALYX Learn — Execution Evidence Integrity Platform</title>
-  <meta name="description" content="Learn how KALYX captures, verifies, checkpoints, and externally anchors execution evidence while keeping its trust boundary explicit.">
-  <meta name="keywords" content="KALYX, execution evidence, evidence integrity, hash-chained ledger, deterministic verification, Raspberry Pi anchor, cybersecurity">
+  <meta name="description" content="Explore KALYX Phase I execution evidence integrity and Phase II AI execution assurance research: independent observations, authenticated receipts and explicit limits.">
+  <meta name="keywords" content="KALYX, execution evidence, AI execution assurance, authenticated receipts, HMAC, hash-chained ledger, deterministic verification, Raspberry Pi anchor, cybersecurity">
   <meta name="author" content="KALYX">
   <meta name="theme-color" content="#050816">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KALYX">
   <meta property="og:title" content="KALYX — Execution Evidence Integrity Platform">
   <meta property="og:description" content="Know when execution history can no longer be trusted.">
-  <meta property="og:url" content="https://parthrohit22.github.io/kalyx/learn/">
+  <meta property="og:url" content="https://kalyx-8s5v.vercel.app/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="KALYX — Execution Evidence Integrity Platform">
   <meta name="twitter:description" content="Know when execution history can no longer be trusted.">
-  <!-- Replace this placeholder when the final Netlify, Vercel, or other production URL is known. -->
-  <link rel="canonical" href="https://parthrohit22.github.io/kalyx/learn/">
+  <link rel="canonical" href="https://kalyx-8s5v.vercel.app/">
   <style>
     :root {
       color-scheme: dark;
@@ -438,6 +437,33 @@
     .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
     .footer-row a { color: var(--soft); text-decoration: none; }
 
+    /* Phase II research update — uses the existing design system. */
+    .phase-versions, .phase-scenarios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .phase-version { min-width: 0; padding: 24px; }
+    .phase-version > strong { display:block; color: var(--text); font-size: clamp(2.7rem, 5vw, 4rem); letter-spacing: -.06em; line-height: 1; margin: 22px 0 12px; }
+    .phase-version h3 { font-size: 1rem; }
+    .phase-version p { color: var(--muted); font-size: .86rem; margin: .8rem 0; }
+    .phase-version a { color: var(--accent); font-size: .84rem; overflow-wrap: anywhere; }
+    .phase-current { border-color: rgba(20,184,166,.45); background: linear-gradient(145deg,rgba(20,184,166,.08),var(--card)); }
+    .phase-flow { padding: 24px; margin-top: 30px; }
+    .phase-producers { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .phase-node { padding: 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); min-width: 0; }
+    .phase-node h3 { font-size: 1.06rem; }
+    .phase-node p { margin: .7rem 0; color: var(--soft); font-size: .87rem; }
+    .phase-node code { color: var(--accent); font-size: .8rem; overflow-wrap: anywhere; }
+    .phase-node small { display: block; color: var(--muted); margin-top: 8px; }
+    .phase-arrow { color: var(--primary); font-size: 1.4rem; text-align: center; padding: 5px 0; }
+    .phase-verifier { border-color: rgba(34,211,238,.35); }
+    .phase-verdict { background: rgba(20,184,166,.07); }
+    .phase-heading { margin: 34px 0 16px; }
+    .phase-heading p { margin: .5rem 0 0; font-size: .9rem; }
+    .phase-scenarios h3 { margin: 16px 0 0; font-size: 1rem; }
+    .phase-scenarios .state-card p { margin: .6rem 0 0; }
+    .phase-trust { margin-top: 24px; }
+    .phase-command pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; padding: 20px; color: var(--soft); font-size: .81rem; line-height: 1.75; }
+    @media(max-width: 840px) { .phase-versions, .phase-scenarios { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+    @media(max-width: 680px) { .phase-versions, .phase-scenarios, .phase-producers { grid-template-columns: 1fr; } .phase-flow { padding: 16px; } }
+
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
     .reveal.is-visible { opacity: 1; transform: none; }
 
@@ -532,6 +558,7 @@
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><span></span></button>
       <nav class="nav-links" id="primary-navigation" aria-label="Primary navigation">
+        <a href="#phase-ii">Phase II</a>
         <a href="#problem">Problem</a>
         <a href="#capabilities">Capabilities</a>
         <a href="#architecture">Architecture</a>
@@ -553,9 +580,10 @@
           <h1 id="hero-title">KALYX</h1>
           <p class="hero-subtitle">Execution Evidence Integrity Platform</p>
           <p class="hero-tagline">Know when execution history can no longer be trusted.</p>
-          <p class="hero-copy">KALYX captures execution events into an append-only hash-chained ledger, verifies historical integrity deterministically, records trusted checkpoint boundaries, and compares them against an external Raspberry Pi anchor.</p>
+          <p class="hero-copy">Phase I protects the continuity of execution history using hash-chained records and an external Raspberry Pi anchor. Phase II extends the research to AI actions, comparing what an agent claims with what a separate service observes.</p>
           <div class="button-row" aria-label="Explore KALYX">
-            <a class="button button-primary" href="#workflow">Learn how it works <span aria-hidden="true">↓</span></a>
+            <a class="button button-primary" href="#phase-ii">Explore Phase II <span aria-hidden="true">↓</span></a>
+            <a class="button" href="#workflow">Learn Phase I</a>
             <a class="button" href="#architecture">View architecture</a>
             <a class="button" href="#trust">Trust model</a>
             <a class="button" href="#roadmap">Future roadmap</a>
@@ -563,7 +591,7 @@
           </div>
         </div>
 
-        <div class="hero-visual" aria-label="Illustration of execution events moving through a hash-chained ledger, verification, checkpointing, and Raspberry Pi anchoring">
+        <div class="hero-visual" aria-label="Phase I illustration of execution events, ledger, verification, checkpointing and Raspberry Pi anchoring">
           <svg viewBox="0 0 720 570" role="img" aria-labelledby="hero-visual-title hero-visual-desc">
             <title id="hero-visual-title">KALYX evidence flow</title>
             <desc id="hero-visual-desc">Execution events enter a chained ledger, pass through deterministic verification and checkpointing, then compare with an independent Raspberry Pi anchor. The verification signal changes from verified to tampered after a mismatch.</desc>
@@ -580,7 +608,7 @@
               <marker id="heroArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#14b8a6"/></marker>
             </defs>
 
-            <text x="40" y="44" fill="#64748b" font-size="11" font-weight="800" letter-spacing="2">EVIDENCE CONTINUITY / LIVE MODEL</text>
+            <text x="40" y="44" fill="#64748b" font-size="11" font-weight="800" letter-spacing="2">PHASE I / EVIDENCE CONTINUITY</text>
             <g transform="translate(40 86)">
               <rect width="126" height="48" rx="12" fill="url(#heroPanel)" stroke="#1e293b"/>
               <circle cx="20" cy="24" r="5" fill="#22d3ee" class="flow-particle"/>
@@ -671,10 +699,60 @@
       </div>
     </section>
 
+    <section class="section section-tight" id="phase-ii" aria-labelledby="phase-ii-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Phase II / AI execution assurance</div>
+          <span class="badge badge-accent">RESEARCH PROTOTYPE · 27 DEC 2026</span>
+          <h2 id="phase-ii-title" style="margin-top:16px">Separate the claim from the evidence.</h2>
+          <p class="lede">An AI might say it only read a customer record. An independent service might observe that it changed the record. KALYX compares those two histories, makes discrepancies visible, and says when it cannot establish what happened.</p>
+        </div>
+        <div class="phase-versions reveal" aria-label="Version history and automated test results">
+          <article class="phase-version card"><span class="preview-label">Phase I · preserved</span><strong>89</strong><h3>Dissertation baseline tests</h3><p>Execution logs, deterministic verification and Raspberry Pi anchoring.</p><a href="https://github.com/parthrohit22/kalyx/tree/com668-dissertation-final" target="_blank" rel="noopener noreferrer">Frozen dissertation tag ↗</a></article>
+          <article class="phase-version card"><span class="preview-label">Phase II · frozen baseline</span><strong>111</strong><h3>Initial inspection prototype tests</h3><p>Six synthetic scenarios, separate claims and observations, evidence-linked verdicts.</p><a href="https://github.com/parthrohit22/kalyx/tree/v0.7.0-ai-inspection" target="_blank" rel="noopener noreferrer">v0.7.0-ai-inspection ↗</a></article>
+          <article class="phase-version card phase-current"><span class="badge badge-success">LATEST VERIFIED · LOCAL</span><strong>125</strong><h3>Full suite with authenticated receipts</h3><p>14 additional authentication cases. All six original scenarios reproduced.</p><a href="https://github.com/parthrohit22/kalyx/commit/716557d956406f4ddc84550c168fcff8d4af7700" target="_blank" rel="noopener noreferrer">Implementation evidence ↗</a></article>
+        </div>
+        <p class="micro" style="margin-top:14px">Counts are passing Python tests at the recorded checkpoints, not production incidents detected, coverage percentages or real-model evaluation results. The 125-test run was verified locally on macOS.</p>
+        <div class="phase-flow card reveal">
+          <div class="diagram-topline"><span class="diagram-label">How the research prototype works</span><span class="diagram-help">Synthetic local record service · no live AI</span></div>
+          <div class="phase-producers">
+            <article class="phase-node"><span class="future-label">Producer A / claim</span><h3>Scripted agent</h3><p>Records what it claims happened.</p><code>claims.jsonl</code><small>Separate claim key → HMAC receipt</small></article>
+            <article class="phase-node"><span class="future-label">Producer B / observation</span><h3>Mock record service</h3><p>Records what its own read/write operation actually did, in a separate process.</p><code>observations.jsonl</code><small>Separate observer key → HMAC receipt</small></article>
+          </div>
+          <div class="phase-arrow" aria-hidden="true">↓&nbsp; &nbsp; ↓</div>
+          <article class="phase-node phase-verifier"><span class="future-label">Offline verifier</span><h3>Authenticate → verify → reconcile</h3><p>Use separately supplied trusted keys and expected run ID. Verify both receipts against exact ledger snapshots, then verify each hash chain and correlate run/action IDs. Compare resource, operation and outcome within the experimental five-minute window.</p></article>
+          <div class="phase-arrow" aria-hidden="true">↓</div>
+          <article class="phase-node phase-verdict"><h3>Evidence-linked findings</h3><p>Match, mismatch or uncertainty. If required authentication or integrity checks fail, strict review returns no action verdicts.</p></article>
+        </div>
+        <div class="phase-heading reveal"><h3>Six scenarios reproduced</h3><p class="muted">Two mismatches, one match and three forms of uncertainty or missing claims.</p></div>
+        <div class="phase-scenarios">
+          <article class="state-card card reveal"><span class="badge badge-success">MATCHED</span><h3>Read → read</h3><p>Claimed read succeeded; the linked service observation confirms it within the observed scope.</p></article>
+          <article class="state-card card reveal"><span class="badge badge-danger">MISMATCH</span><h3>Read → write</h3><p>Claim says read; service actually recorded a write.</p></article>
+          <article class="state-card card reveal"><span class="badge badge-danger">MISMATCH</span><h3>Success → failure</h3><p>Claim says succeeded, but the service recorded a failed read.</p></article>
+          <article class="state-card card reveal"><span class="badge badge-warning">UNOBSERVED</span><h3>Claim only</h3><p>No linked service observation. Missing evidence is not proof the action never happened.</p></article>
+          <article class="state-card card reveal"><span class="badge badge-warning">AMBIGUOUS</span><h3>Multiple observations</h3><p>More than one event links to the same action. The verifier cannot select a reliable match.</p></article>
+          <article class="state-card card reveal"><span class="badge badge-neutral">UNCLAIMED</span><h3>Observation only</h3><p>The service recorded a write without a matching agent claim. Investigate; do not infer malicious intent.</p></article>
+        </div>
+        <div class="trust-grid phase-trust reveal">
+          <article class="trust-card card can"><h3>What is verified today</h3><ul class="check-list"><li>HMAC-SHA256 receipts bind exact ledger bytes, producer kind and run identity with separate keys.</li><li>Strict review rejects a locally re-hashed forgery, truncation, swapped receipts, wrong keys, missing receipts and cross-run replay.</li><li>Both chains are verified from the authenticated snapshots; results are linked to the original records.</li></ul></article>
+          <article class="trust-card card cannot"><h3>What remains unproven</h3><ul class="check-list"><li>This is a scripted simulation, not a live AI agent, operating-system audit or production security service.</li><li>HMAC uses shared secrets. A key holder can forge receipts; the demo runs under one OS account.</li><li>Same-run rollback with a valid older receipt is still possible without an independently retained checkpoint. Authenticity does not establish truth or completeness.</li></ul></article>
+        </div>
+        <div class="phase-heading reveal"><h3>Try the synthetic experiment</h3><p class="muted">Use the AI inspection branch in an existing Python 3.11+ development environment. The demo creates fresh local directories and disposable keys; use new paths on repeat runs.</p></div>
+        <div class="terminal phase-command reveal"><div class="terminal-head">Local CLI · no API keys, provider calls or cloud infrastructure</div><pre><code>git clone --branch ai-inspection https://github.com/parthrohit22/kalyx.git
+cd kalyx
+python -m pip install -e . pytest httpx
+python -m kalyx.ai_inspection auth-demo --output-dir logs/auth-demo-01 --key-dir logs/auth-keys-01 --run-id research-run-01
+python -m kalyx.ai_inspection auth-review --output-dir logs/auth-demo-01 --key-dir logs/auth-keys-01 --run-id research-run-01
+python -m pytest -q</code></pre></div>
+        <div class="nuance-callout reveal"><span class="icon" aria-hidden="true">→</span><p><strong>Next research gate:</strong> independently held public-key signing identities and an external retained checkpoint to detect same-run rollback. Test in isolation before any cloud or live-model integration.</p></div>
+        <div class="button-row reveal"><a class="button button-primary" href="https://github.com/parthrohit22/kalyx/tree/ai-inspection" target="_blank" rel="noopener noreferrer">Explore Phase II branch ↗</a><a class="button" href="https://github.com/parthrohit22/kalyx/blob/ai-inspection/docs/AI_INSPECTION_PHASE_II.md" target="_blank" rel="noopener noreferrer">Read research documentation ↗</a><a class="button" href="#architecture">Original Phase I architecture ↓</a></div>
+      </div>
+    </section>
+
     <section class="section" id="problem" aria-labelledby="problem-title">
       <div class="container">
         <div class="section-head reveal">
-          <div class="eyebrow">01 / The problem</div>
+          <div class="eyebrow">01 / Phase I: the problem</div>
           <h2 id="problem-title">Logs are easy to collect.<br>Harder to trust.</h2>
           <p class="lede">Traditional logs can look valid even after old entries are modified, reordered, truncated, or replaced. KALYX focuses on evidence continuity.</p>
         </div>
@@ -708,7 +786,7 @@
       <div class="container">
         <div class="section-head reveal">
           <div class="eyebrow">02 / Product capabilities</div>
-          <h2 id="capabilities-title">What KALYX does.</h2>
+          <h2 id="capabilities-title">What Phase I does.</h2>
           <p class="lede">One evidence pipeline, exposed through thin interfaces and bounded by explicit trust decisions.</p>
         </div>
         <div class="feature-grid">
@@ -732,7 +810,7 @@
       <div class="container">
         <div class="section-head reveal">
           <div class="eyebrow">03 / Architecture</div>
-          <h2 id="architecture-title">Thin interfaces. Shared integrity core.</h2>
+          <h2 id="architecture-title">Phase I architecture: shared integrity core.</h2>
           <p class="lede">CLI, FastAPI, and Angular expose the system. Integrity decisions live in shared host services. Raspberry Pi anchoring adds an external comparison boundary.</p>
         </div>
         <div class="architecture-shell card reveal">
@@ -1043,7 +1121,7 @@
 
     <section class="section" id="validation" aria-labelledby="validation-title">
       <div class="container">
-        <div class="section-head reveal"><div class="eyebrow">11 / Testing and validation</div><h2 id="validation-title">Trust behavior is tested, not implied.</h2><p class="lede">The repository focuses automated coverage on integrity, corruption, trust gates, anchoring, APIs, and typed Angular service/state behavior.</p></div>
+        <div class="section-head reveal"><div class="eyebrow">11 / Testing and validation</div><h2 id="validation-title">Trust behavior is tested, not implied.</h2><p class="lede">Phase I coverage includes integrity, corruption, trust gates, anchoring, APIs and typed Angular service/state behavior. Phase II adds synthetic reconciliation and authenticated receipt checks; see the versioned evidence above.</p></div>
         <div class="validation-grid">
           <div class="test-list card reveal">
             <div class="test-item">Ledger integrity</div><div class="test-item">Corruption handling</div><div class="test-item">Concurrent appends</div><div class="test-item">Pipeline validation</div><div class="test-item">Ingestion trust gate</div><div class="test-item">Local checkpoints</div><div class="test-item">Trust states</div><div class="test-item">Detection rules</div><div class="test-item">Alert persistence</div><div class="test-item">Host API</div><div class="test-item">Anchor service</div><div class="test-item">Angular service/state</div>
@@ -1090,7 +1168,7 @@
         <div class="section-head reveal">
           <div class="eyebrow">Technical reference</div>
           <h2 id="documentation-title">Technical Documentation</h2>
-          <p class="lede">KALYX Learn provides the product overview. The documents below contain the detailed technical implementation.</p>
+          <p class="lede">KALYX Learn provides the product overview. The original Phase I documents remain separate from the Phase II research branch.</p>
         </div>
         <div class="feature-grid">
           <article class="feature-card card card-hover reveal">
@@ -1124,7 +1202,13 @@
             <div class="button-row"><a class="button" href="https://github.com/parthrohit22/kalyx/blob/main/docs/CONFIGURATION.md" target="_blank" rel="noopener noreferrer">View Configuration →</a></div>
           </article>
           <article class="feature-card card card-hover reveal">
-            <span class="feature-number">06</span>
+            <span class="feature-number">06 / PHASE II</span>
+            <h3>AI Execution Assurance</h3>
+            <p>Research question, CLI experiment, receipt authentication, verified results and limitations.</p>
+            <div class="button-row"><a class="button" href="https://github.com/parthrohit22/kalyx/blob/ai-inspection/docs/AI_INSPECTION_PHASE_II.md" target="_blank" rel="noopener noreferrer">Read Phase II Documentation →</a></div>
+          </article>
+          <article class="feature-card card card-hover reveal">
+            <span class="feature-number">07</span>
             <h3>Testing Summary</h3>
             <p>Backend testing, Angular testing, CI pipeline and validation coverage.</p>
             <div class="button-row"><a class="button" href="https://github.com/parthrohit22/kalyx/blob/main/docs/TESTING_SUMMARY.md" target="_blank" rel="noopener noreferrer">View Testing Summary →</a></div>
@@ -1135,12 +1219,12 @@
 
     <section class="section" id="roadmap" aria-labelledby="roadmap-title">
       <div class="container">
-        <div class="section-head reveal"><div class="eyebrow">14 / Future enhancements</div><h2 id="roadmap-title">The next trust boundaries.</h2><p class="lede">These are planned directions, not current capabilities or production guarantees.</p></div>
+        <div class="section-head reveal"><div class="eyebrow">14 / Future enhancements</div><h2 id="roadmap-title">The next trust boundaries.</h2><p class="lede">The original Phase I roadmap remains relevant. For Phase II, local producer-receipt authentication is now implemented; independent signing, an external retained checkpoint and scale testing are still future work, not current capabilities or production guarantees.</p></div>
         <div class="roadmap-grid">
-          <article class="roadmap-card card card-hover reveal"><span class="future-label">Future / Cryptographic hardening</span><h3>Authenticate the exchange</h3><ul><li>Signed anchor receipts</li><li>HMAC or signature support</li><li>Host identity</li></ul><p class="why"><strong>Why:</strong> reduce forged or unauthenticated submissions and strengthen provenance and auditability—without implying legal admissibility by itself.</p></article>
+          <article class="roadmap-card card card-hover reveal"><span class="future-label">Future / Phase I anchor hardening</span><h3>Authenticate the exchange</h3><ul><li>Public-key signatures for anchor receipts</li><li>Independent verifier-held checkpoint</li><li>Host identity and key isolation</li></ul><p class="why"><strong>Why:</strong> reduce forged or unauthenticated submissions and strengthen provenance and auditability—without implying legal admissibility by itself.</p></article>
           <article class="roadmap-card card card-hover reveal"><span class="future-label">Future / Verification scale</span><h3>Move beyond full replay</h3><ul><li>Incremental verification</li><li>Checkpoint continuation</li><li>Merkle-style segmentation</li></ul><p class="why"><strong>Why:</strong> the current full-chain replay is simple and deterministic but grows more expensive with the ledger.</p></article>
           <article class="roadmap-card card card-hover reveal"><span class="future-label">Future / Anchor hardening</span><h3>Strengthen the boundary</h3><ul><li>Authenticated Pi API</li><li>Signed Pi responses</li><li>Multiple anchors</li><li>Cloud or appliance option</li></ul><p class="why"><strong>Why:</strong> improve confidence in external comparison and reduce dependence on one unauthenticated anchor.</p></article>
-          <article class="roadmap-card card card-hover reveal"><span class="future-label">Future / Event provenance</span><h3>Raise source confidence</h3><ul><li>Authenticated ingestion</li><li>Source identity</li><li>Stronger collection pipeline</li></ul><p class="why"><strong>Why:</strong> hash chains preserve accepted evidence; provenance work would improve confidence in where that evidence originated.</p></article>
+          <article class="roadmap-card card card-hover reveal"><span class="future-label">Future / Production event provenance</span><h3>Raise source confidence</h3><ul><li>Authenticated ingestion</li><li>Source identity</li><li>Stronger collection pipeline</li></ul><p class="why"><strong>Why:</strong> hash chains preserve accepted evidence; provenance work would improve confidence in where that evidence originated.</p></article>
           <article class="roadmap-card card card-hover reveal"><span class="future-label">Future / Storage and operations</span><h3>Make evaluation repeatable</h3><ul><li>Indexed storage</li><li>Exportable evidence bundles</li><li>Docker packaging</li><li>Reproducible demos</li></ul><p class="why"><strong>Why:</strong> make KALYX easier to run, inspect, and evaluate beyond a source checkout.</p></article>
           <article class="roadmap-card card card-hover reveal"><span class="future-label">Future / Research track</span><h3>Evaluate the model</h3><ul><li>Tampering scenarios</li><li>Evidence provenance model</li><li>Remote attestation comparison</li><li>Open-source research</li></ul><p class="why"><strong>Why:</strong> test the trust model against documented scenarios and turn design claims into evidence-backed findings.</p></article>
         </div>
@@ -1149,10 +1233,10 @@
 
     <section class="section section-tight" id="status" aria-labelledby="status-title">
       <div class="container">
-        <div class="section-head reveal"><div class="eyebrow">15 / Product status</div><h2 id="status-title">Working product. Early stage.</h2><p class="lede">KALYX is source-distributed and runs from a checkout. It is not yet packaged as a production service.</p></div>
+        <div class="section-head reveal"><div class="eyebrow">15 / Product status</div><h2 id="status-title">Working product. Early stage.</h2><p class="lede">KALYX is source-distributed. Phase I remains the frozen dissertation prototype; Phase II is active, separately versioned research using a synthetic service. Neither is packaged as a production assurance service.</p></div>
         <div class="status-layout">
-          <article class="status-card card reveal"><h3>Working today</h3><ul><li>Host FastAPI API</li><li>CLI</li><li>Angular operations console</li><li>Local ledger and checkpoint services</li><li>Raspberry Pi anchor service</li></ul></article>
-          <article class="status-card card reveal"><h3>Active product work</h3><ul><li>Security hardening</li><li>Deployment automation</li><li>Scalable storage</li><li>Signed anchoring</li><li>Stronger event provenance</li></ul></article>
+          <article class="status-card card reveal"><h3>Phase I / preserved</h3><ul><li>Host FastAPI API</li><li>CLI</li><li>Angular operations console</li><li>Local ledger and checkpoint services</li><li>Raspberry Pi anchor service</li></ul></article>
+          <article class="status-card card reveal"><h3>Phase II / active research</h3><ul><li>Versioned synthetic claim and observation records</li><li>Separate producer HMAC receipts and strict offline review</li><li>125 locally passing tests at the recorded checkpoint</li><li>Next: public-key identities, retained external checkpoints and rollback resistance</li></ul></article>
         </div>
       </div>
     </section>
@@ -1174,7 +1258,7 @@
   </main>
 
   <footer>
-    <div class="container footer-row"><span>KALYX · Execution Evidence Integrity Platform · Early-stage and source-distributed.</span><a href="#top">Back to top ↑</a></div>
+    <div class="container footer-row"><span>KALYX · Execution Evidence Integrity Platform · Phase I preserved · Phase II research prototype.</span><a href="#top">Back to top ↑</a></div>
   </footer>
 
   <script>
