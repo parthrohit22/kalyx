@@ -13,7 +13,7 @@ import sys
 from .events import ActionEvent, OBSERVATION, append_event
 
 
-def operate(request: dict, ledger: Path) -> dict:
+def operate(request: dict, ledger: Path, key_path: Path | None = None) -> dict:
     required = {"run_id", "action_id", "resource", "operation"}
     if set(request) != required:
         raise ValueError("unexpected mock request fields")
@@ -35,10 +35,14 @@ def operate(request: dict, ledger: Path) -> dict:
         resource=resource, action=operation, outcome=result,
     )
     append_event(ledger, event)
+    if key_path is not None:
+        from .auth import load_key, seal_ledger
+        seal_ledger(ledger, OBSERVATION, event.run_id, load_key(key_path))
     return {"outcome": result}
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("Usage: python -m kalyx.ai_inspection.mock_service <ledger>")
-    print(json.dumps(operate(json.load(sys.stdin), Path(sys.argv[1]))))
+    if len(sys.argv) not in (2, 3):
+        raise SystemExit("Usage: python -m kalyx.ai_inspection.mock_service <ledger> [observation-key]")
+    key = Path(sys.argv[2]) if len(sys.argv) == 3 else None
+    print(json.dumps(operate(json.load(sys.stdin), Path(sys.argv[1]), key)))

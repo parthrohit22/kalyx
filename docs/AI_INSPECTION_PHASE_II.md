@@ -81,3 +81,44 @@ anchoring and scaling limitations remain open; no production trust claims.
   scenarios verified on macOS and in the cloud sandbox. No real AI,
   authenticated producers, external checkpoint store, or production claims.
   Original dissertation remains tagged `com668-dissertation-final`.
+
+
+## Increment 2 — authenticated local producer receipts
+
+**Verification (2026-12-27):** 125 passing tests (111 baseline plus 14
+authentication cases); authenticated demo and independent review both reproduced
+all six scenarios.
+
+**Research goal:** can a verifier distinguish an intact but rewritten ledger
+from evidence authenticated by the intended producer? Each producer now
+authenticates the exact ledger bytes with a separate HMAC-SHA256 key. The
+observer creates its receipt in the service process, and the simulated agent
+creates its own. The verifier requires both receipts, separate trusted keys,
+and an independently supplied expected run ID. It verifies the original hash
+chains over the same authenticated byte snapshots before reconciling.
+
+Run with new paths (all keys and evidence are local, disposable, and ignored by
+Git). Never copy private keys into the evidence bundle:
+
+    python -m kalyx.ai_inspection auth-demo --output-dir logs/auth-demo-01 --key-dir logs/auth-keys-01 --run-id research-run-01
+    python -m kalyx.ai_inspection auth-review --output-dir logs/auth-demo-01 --key-dir logs/auth-keys-01 --run-id research-run-01
+
+The two keys are generated locally and stored separately from the evidence,
+with owner-only permissions. The report distinguishes valid authenticated local
+chains from authentication failure and contains no keys. Any missing receipt,
+changed bytes, wrong producer key, swapped receipt or mismatched expected run
+causes strict review to abstain; the original demo and review modes still
+explicitly report local chain integrity only.
+
+**Limitations:** HMAC is symmetric authentication, not a public digital
+signature; a verifier holding the key can forge a receipt. The synthetic
+orchestrator and service share one OS account so this is logical key separation,
+not enforced isolation. A compromised key or producer can make dishonest claims;
+an older valid snapshot and receipt from the same run could be replayed.
+This increment does not prove completeness or intent, establish an independent
+trust boundary, or make a product production-ready. Per-ledger resealing reads
+the full ledger, so it is not a scalable ingestion design.
+
+**Next research step:** use independently held public-key signing identities
+and an external retained checkpoint/monotonic receipt to detect same-run
+rollback. Test independently of any paid AI service or cloud deployment.
