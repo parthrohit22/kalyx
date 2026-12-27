@@ -1,6 +1,6 @@
 # KALYX Phase II — AI execution assurance
 
-**Status:** local synthetic research prototype, not production-ready.
+**Status:** local synthetic research prototype, merged to main via PR #33; not production-ready. The initial frozen research prototype is tagged `v0.7.0-ai-inspection`. See the [Phase II architecture and flowchart](ARCHITECTURE.md#phase-ii-research-architecture).
 **Baseline:** the existing annotated tag com668-dissertation-final, commit
 a4ac24bada70f7f57979d17bd8d2aa9051ac892f. Phase I remains unchanged.
 
@@ -46,7 +46,7 @@ correlation and absent evidence do not become positive matches. A failed
 local chain check suppresses all verdicts (INTEGRITY_FAILED).
 A missing/empty ledger reports INCOMPLETE_EVIDENCE.
 
-## Scope and trust
+## Initial prototype scope and trust (frozen baseline)
 
 - Uses versioned, short, synthetic action identifiers independent of Linux
   process records. Does not put fictional actions in the original audit ledger.
@@ -66,12 +66,11 @@ A missing/empty ledger reports INCOMPLETE_EVIDENCE.
 - No automated remediation, real-agent integration, signed receipts or cloud
   deployment. The current five-minute correlation window is experimental.
 
-## Next gate
+## Initial prototype next gate (historical)
 
 Run the synthetic acceptance tests, demonstrate the mismatch to a mentor
 and ask whether this helps them investigate a mistaken agent action.
-Only after that, design authenticated producers, coverage/receipt semantics,
-and an independent checkpoint store with separate credentials. Existing Phase I
+The next increment added local producer authentication; independently controlled identities, coverage semantics and external retained checkpoints are still research goals. Existing Phase I
 anchoring and scaling limitations remain open; no production trust claims.
 
 ## Version history
@@ -83,7 +82,7 @@ anchoring and scaling limitations remain open; no production trust claims.
   Original dissertation remains tagged `com668-dissertation-final`.
 
 
-## Increment 2 — authenticated local producer receipts
+## Increment 2 — authenticated local producer receipts (current)
 
 **Verification (2026-12-27):** 125 passing tests (111 baseline plus 14
 authentication cases); authenticated demo and independent review both reproduced

@@ -6,9 +6,9 @@
 ![Testing](https://img.shields.io/badge/Tests-pytest-0A7F42?style=flat-square)
 ![Ledger](https://img.shields.io/badge/Ledger-Hash--Chained%20JSONL-111827?style=flat-square)
 
-**Execution Evidence Integrity System**
+**Execution Evidence Integrity & AI Execution Assurance Research**
 
-KALYX is an execution evidence integrity system for capturing, verifying, and externally anchoring execution history.
+KALYX is a tamper-evident execution evidence system and an experimental AI action assurance research project. Phase I captures, verifies and externally anchors execution history. Phase II compares an agent’s claims against separately produced observations and authenticates local evidence receipts.
 
 KALYX is an early-stage product under active development. It currently runs from a source checkout and is intended for local or controlled environments.
 
@@ -22,9 +22,80 @@ KALYX is not an EDR, SIEM, antivirus, malware blocker, or full host attestation 
 | [Phase II — frozen research prototype](https://github.com/parthrohit22/kalyx/tree/v0.7.0-ai-inspection) | Compare scripted agent claims against independently produced synthetic observations | 111 Python tests; six scenarios |
 | [Phase II — authenticated receipt increment](https://github.com/parthrohit22/kalyx/commit/716557d956406f4ddc84550c168fcff8d4af7700) | Separate producer HMAC receipts and strict offline verification | 125 Python tests locally; six scenarios reproduced |
 
-**Learn the research track:** [Phase II — AI execution assurance](https://kalyx-8s5v.vercel.app/#phase-ii) explains the claim/observation flow, test cases, version history and limitations. [Technical experiment documentation](https://github.com/parthrohit22/kalyx/blob/ai-inspection/docs/AI_INSPECTION_PHASE_II.md) includes runnable CLI examples.
+**Learn the research track:** [Phase II — AI execution assurance](https://kalyx-8s5v.vercel.app/#phase-ii) explains the claim/observation flow, test cases, version history and limitations. [Technical experiment documentation](docs/AI_INSPECTION_PHASE_II.md) includes runnable CLI examples.
 
-The Phase II results are synthetic research, not a live AI agent, external trust anchor, production security guarantee or measurement of real-model accuracy. Separate local HMAC keys do not establish independently controlled trust. Public-key identities and protection against same-run rollback remain future work. The architecture and original execution pipeline described below are **Phase I**.
+The Phase II results are synthetic research, not a live AI agent, external trust anchor, production security guarantee or measurement of real-model accuracy. Separate local HMAC keys do not establish independently controlled trust. Public-key identities and protection against same-run rollback remain future work. The original Phase I runtime remains available and its dissertation tag is unchanged. Phase II has been merged as a separate CLI research track, not integrated into the original operations console.
+
+---
+
+## Phase II — AI execution assurance (research)
+
+The next research question is whether an AI's reported action agrees with evidence from the system that performed it. A scripted agent might claim it read a record while the separate mock service actually observed a write. KALYX preserves both histories and reports the discrepancy, rather than trusting either story blindly.
+
+### Phase II architecture
+
+```mermaid
+flowchart TD
+    subgraph Lab["Synthetic local environment · one OS account"]
+        Agent["Scripted agent<br/>claimed action and outcome"]
+        Service["Mock record service<br/>observed action and outcome"]
+        ClaimLedger[("claims.jsonl")]
+        ObservationLedger[("observations.jsonl")]
+        ClaimReceipt["Claim receipt<br/>HMAC-SHA256"]
+        ObsReceipt["Observation receipt<br/>HMAC-SHA256"]
+        Agent --> ClaimLedger
+        Service --> ObservationLedger
+        ClaimLedger --> ClaimReceipt
+        ObservationLedger --> ObsReceipt
+    end
+    ClaimLedger --> Verifier["Offline strict reviewer"]
+    ObservationLedger --> Verifier
+    ClaimReceipt --> Verifier
+    ObsReceipt --> Verifier
+    Trust["Separately supplied trusted keys<br/>and expected run ID"] --> Verifier
+    Verifier --> Report["Evidence-linked report<br/>or explicit abstention"]
+    Verifier -. "future research only" .-> Anchor["Independent retained checkpoint"]
+```
+
+Phase II reuses the original hash-chain primitives but does not add AI events to the Phase I Linux execution ledger or change the host API, Angular console, Raspberry Pi protocol or detection engine.
+
+### Phase II verification flow
+
+```mermaid
+flowchart TD
+    A["Capture exact ledger snapshots<br/>and receipts"] --> B{"Both receipts valid<br/>for expected run and keys?"}
+    B -- No --> C["AUTHENTICATION_FAILED<br/>no action verdicts"]
+    B -- Yes --> D{"Both local hash chains<br/>and event contracts valid?"}
+    D -- No --> E["INTEGRITY_FAILED<br/>no action verdicts"]
+    D -- Yes --> F["Correlate by run and action ID<br/>compare operation, resource and outcome"]
+    F --> G{"Underlying events belong<br/>to expected run?"}
+    G -- No --> C
+    G -- Yes --> H["MATCHED / MISMATCH<br/>UNOBSERVED / AMBIGUOUS / UNCLAIMED"]
+```
+
+| Verified capability | Current scope |
+|---|---|
+| Independent observation | Separate scripted record-service process, synthetic read/write only |
+| Receipt authentication | Separate local HMAC keys; exact ledger bytes, producer kind and run identity |
+| Strict review | Missing/invalid receipt, wrong key, re-chained forgery, truncation or cross-run replay prevents action verdicts |
+| Evidence reconciliation | Five-minute correlation window; compare claimed and observed operation, resource and outcome |
+| Explicit uncertainty | Missing, duplicate and ambiguous records are not treated as proof of correctness |
+| Reproducible demonstration | Six synthetic scenarios and 125 cumulative Python tests at the verified checkpoint |
+
+### Run the Phase II experiment
+
+From a source checkout of `main` with Python 3.11 or newer:
+
+```bash
+python3 -m pip install -e . pytest httpx
+python3 -m kalyx.ai_inspection auth-demo --output-dir logs/auth-demo-01 --key-dir logs/auth-keys-01 --run-id research-run-01
+python3 -m kalyx.ai_inspection auth-review --output-dir logs/auth-demo-01 --key-dir logs/auth-keys-01 --run-id research-run-01 --json
+python3 -m pytest -q
+```
+
+Use fresh directories for each demo, and keep the disposable keys separate from the evidence. The legacy `demo` / `review` modes check local chain integrity only. No real AI model, paid inference or cloud service is required.
+
+Read the [full research document](docs/AI_INSPECTION_PHASE_II.md), [architecture and trust boundaries](docs/ARCHITECTURE.md), or [interactive Learn page](https://kalyx-8s5v.vercel.app/#phase-ii).
 
 ---
 
@@ -48,6 +119,8 @@ KALYX addresses that problem by turning execution events into verifiable, hash-c
 
 ## What KALYX Does
 
+**Phase I execution evidence capabilities** (the separate Phase II research track is described above).
+
 | Capability | Description |
 |---|---|
 | Execution ingestion | Accepts sample log events, raw execsnoop-style lines, structured API events, and live eBPF execsnoop output |
@@ -67,7 +140,7 @@ KALYX addresses that problem by turning execution events into verifiable, hash-c
 
 ## System Architecture
 
-KALYX has three layers:
+The **Phase I** host and external-anchor architecture has three layers:
 
 1. **Interfaces**: CLI, FastAPI host API, and Angular dashboard access the system.
 2. **Host evidence core**: ingestion, validation, normalization, ledger chaining, verification, checkpoints, detection, alerts, and anchor submission.
@@ -138,6 +211,8 @@ flowchart TD
 
 ## End-To-End Workflow
 
+The following is the original Phase I execution-evidence workflow. Phase II follows the separate strict-review flow above.
+
 ```mermaid
 flowchart LR
     A["Capture event"] --> B["Validate<br/>Enrich<br/>Normalize"]
@@ -162,7 +237,7 @@ flowchart LR
 
 ## Trust Model
 
-KALYX verifies evidence continuity. It does not prove event truth.
+Phase I verifies continuity of accepted execution evidence, not event truth. Phase II adds local HMAC receipt authentication and claim/observation reconciliation within synthetic scope; it still does not establish producer truthfulness, completeness or an independent trust boundary.
 
 ### What KALYX Can Verify
 
@@ -528,8 +603,10 @@ npm run build
 | Anchor service | Anchor creation, anchor-chain integrity, stale rejection, latest lookup |
 | Anchor CLI/client | `kalyx anchor`, `kalyx anchor-status`, environment overrides, comparison states |
 | Angular service/state | API-key header behavior, host anchor endpoint calls, and trust-state display mapping |
+| Phase II reconciliation | Six synthetic outcomes, missing/duplicate/out-of-window records, malformed input and chain failures |
+| Phase II receipt verification | Re-chained forgery, truncation, swapped/missing receipts, wrong keys, cross-run replay, run binding and strict CLI failure |
 
-GitHub Actions runs backend compile/tests and Angular production build on pushes and pull requests to `main`.
+GitHub Actions runs backend compile/tests and Angular production build on pushes and pull requests to `main`. The merged Phase II checkpoint was verified with **125 passing Python tests** (89 Phase I + 22 initial Phase II + 14 authentication tests); CI passed after the merge. These are automated synthetic tests, not field validation or coverage percentages.
 
 ---
 
@@ -537,6 +614,13 @@ GitHub Actions runs backend compile/tests and Angular production build on pushes
 
 ```text
 kalyx/
+  ai_inspection/
+    __init__.py
+    __main__.py
+    auth.py
+    events.py
+    mock_service.py
+    review.py
   anchor/
     api.py
     storage.py
@@ -567,6 +651,8 @@ kalyx/
     ledger.py
     pipeline.py
   tests/
+    test_ai_auth.py
+    test_ai_inspection.py
     test_alert_persistence.py
     test_anchor_service.py
     test_anchor_status.py
@@ -581,6 +667,7 @@ kalyx/
     test_pipeline_validation.py
 
 docs/
+  AI_INSPECTION_PHASE_II.md
   API_ENDPOINTS.md
   ARCHITECTURE.md
   CONFIGURATION.md
@@ -665,7 +752,8 @@ Frontend configuration is visible in built JavaScript. Do not treat it as secret
 - Verification is O(n) because each ledger record is recomputed in order.
 - Detection uses deterministic rules, not ML or external threat intelligence.
 - Detection currently gates on full-ledger hash-chain verification and does not evaluate local checkpoint continuity.
-- The Raspberry Pi anchor API is unauthenticated in the current implementation and does not issue signed receipts.
+- The Phase I Raspberry Pi anchor API is unauthenticated and does not issue signed receipts. Phase II HMAC receipts are separate and local.
+- Phase II is synthetic; it does not monitor real AI, enforce independent OS isolation, detect same-run replay of an older valid snapshot, or prove source truth or evidence completeness.
 
 ---
 
@@ -685,7 +773,8 @@ Frontend configuration is visible in built JavaScript. Do not treat it as secret
 
 | Document | Purpose |
 |---|---|
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Backend architecture, service layers, request flow |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Phase I backend and Phase II research architecture, workflow and trust boundaries |
+| [docs/AI_INSPECTION_PHASE_II.md](docs/AI_INSPECTION_PHASE_II.md) | Phase II research contract, demo, authenticated receipts, verified results and limitations |
 | [docs/API_ENDPOINTS.md](docs/API_ENDPOINTS.md) | Host API route details |
 | [docs/DETECTION_ENGINE.md](docs/DETECTION_ENGINE.md) | Detection rules, semantics, limitations |
 | [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) | Trust boundaries and out-of-scope assumptions |
@@ -697,13 +786,20 @@ Frontend configuration is visible in built JavaScript. Do not treat it as secret
 
 ## Product Status
 
-KALYX is currently distributed as source and is not yet packaged as a production service. The working product includes the host API, CLI, Angular dashboard, local integrity services, and Raspberry Pi anchor service described above. Security hardening, deployment automation, and scalable storage remain active product work.
+KALYX is distributed as source, not a production service. Phase I provides the host API, CLI, Angular console, local integrity and Raspberry Pi anchor services. Phase II adds the separate synthetic research CLI for evidence reconciliation and HMAC-authenticated receipts. Security hardening, independently controlled checkpoints, public-key identities, real-agent integration and scale testing remain research work.
 
 ---
 
 ## Roadmap
 
-Planned product work:
+Planned Phase II research:
+
+- Independently held public-key signing identities and verifier-only public keys
+- Retained external checkpoint with monotonic run progress to detect same-run rollback
+- Coverage and missing-event semantics, then controlled integrations with real agents and independent observers
+- Performance and threat-model evaluation before production claims
+
+Planned Phase I product work:
 
 - Signed checkpoint exchange between host and anchor
 - Ledger segmentation and incremental verification
@@ -721,7 +817,7 @@ Want a deeper understanding of how KALYX works? Explore KALYX Learn, an interact
 🌐 **Visit KALYX Learn**
 https://kalyx-8s5v.vercel.app/
 
-**Phase II:** [AI execution assurance overview](https://kalyx-8s5v.vercel.app/#phase-ii) | [Research documentation](https://github.com/parthrohit22/kalyx/blob/ai-inspection/docs/AI_INSPECTION_PHASE_II.md)
+**Phase II:** [AI execution assurance overview](https://kalyx-8s5v.vercel.app/#phase-ii) | [Research documentation](docs/AI_INSPECTION_PHASE_II.md)
 
 The site includes:
 

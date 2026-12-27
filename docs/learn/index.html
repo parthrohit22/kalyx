@@ -737,15 +737,15 @@
           <article class="trust-card card can"><h3>What is verified today</h3><ul class="check-list"><li>HMAC-SHA256 receipts bind exact ledger bytes, producer kind and run identity with separate keys.</li><li>Strict review rejects a locally re-hashed forgery, truncation, swapped receipts, wrong keys, missing receipts and cross-run replay.</li><li>Both chains are verified from the authenticated snapshots; results are linked to the original records.</li></ul></article>
           <article class="trust-card card cannot"><h3>What remains unproven</h3><ul class="check-list"><li>This is a scripted simulation, not a live AI agent, operating-system audit or production security service.</li><li>HMAC uses shared secrets. A key holder can forge receipts; the demo runs under one OS account.</li><li>Same-run rollback with a valid older receipt is still possible without an independently retained checkpoint. Authenticity does not establish truth or completeness.</li></ul></article>
         </div>
-        <div class="phase-heading reveal"><h3>Try the synthetic experiment</h3><p class="muted">Use the AI inspection branch in an existing Python 3.11+ development environment. The demo creates fresh local directories and disposable keys; use new paths on repeat runs.</p></div>
-        <div class="terminal phase-command reveal"><div class="terminal-head">Local CLI · no API keys, provider calls or cloud infrastructure</div><pre><code>git clone --branch ai-inspection https://github.com/parthrohit22/kalyx.git
+        <div class="phase-heading reveal"><h3>Try the synthetic experiment</h3><p class="muted">Use the merged research code on main in an existing Python 3.11+ development environment. The demo creates fresh local directories and disposable keys; use new paths on repeat runs.</p></div>
+        <div class="terminal phase-command reveal"><div class="terminal-head">Local CLI · no API keys, provider calls or cloud infrastructure</div><pre><code>git clone https://github.com/parthrohit22/kalyx.git
 cd kalyx
 python -m pip install -e . pytest httpx
 python -m kalyx.ai_inspection auth-demo --output-dir logs/auth-demo-01 --key-dir logs/auth-keys-01 --run-id research-run-01
 python -m kalyx.ai_inspection auth-review --output-dir logs/auth-demo-01 --key-dir logs/auth-keys-01 --run-id research-run-01
 python -m pytest -q</code></pre></div>
         <div class="nuance-callout reveal"><span class="icon" aria-hidden="true">→</span><p><strong>Next research gate:</strong> independently held public-key signing identities and an external retained checkpoint to detect same-run rollback. Test in isolation before any cloud or live-model integration.</p></div>
-        <div class="button-row reveal"><a class="button button-primary" href="https://github.com/parthrohit22/kalyx/tree/ai-inspection" target="_blank" rel="noopener noreferrer">Explore Phase II branch ↗</a><a class="button" href="https://github.com/parthrohit22/kalyx/blob/ai-inspection/docs/AI_INSPECTION_PHASE_II.md" target="_blank" rel="noopener noreferrer">Read research documentation ↗</a><a class="button" href="#architecture">Original Phase I architecture ↓</a></div>
+        <div class="button-row reveal"><a class="button button-primary" href="https://github.com/parthrohit22/kalyx/tree/main/kalyx/ai_inspection" target="_blank" rel="noopener noreferrer">Explore Phase II source ↗</a><a class="button" href="https://github.com/parthrohit22/kalyx/blob/main/docs/AI_INSPECTION_PHASE_II.md" target="_blank" rel="noopener noreferrer">Read research documentation ↗</a><a class="button" href="#architecture">Original Phase I architecture ↓</a></div>
       </div>
     </section>
 
@@ -1168,7 +1168,7 @@ python -m pytest -q</code></pre></div>
         <div class="section-head reveal">
           <div class="eyebrow">Technical reference</div>
           <h2 id="documentation-title">Technical Documentation</h2>
-          <p class="lede">KALYX Learn provides the product overview. The original Phase I documents remain separate from the Phase II research branch.</p>
+          <p class="lede">KALYX Learn provides the product overview. The original Phase I documents remain distinct from the separately implemented Phase II CLI research track on main.</p>
         </div>
         <div class="feature-grid">
           <article class="feature-card card card-hover reveal">
@@ -1205,7 +1205,7 @@ python -m pytest -q</code></pre></div>
             <span class="feature-number">06 / PHASE II</span>
             <h3>AI Execution Assurance</h3>
             <p>Research question, CLI experiment, receipt authentication, verified results and limitations.</p>
-            <div class="button-row"><a class="button" href="https://github.com/parthrohit22/kalyx/blob/ai-inspection/docs/AI_INSPECTION_PHASE_II.md" target="_blank" rel="noopener noreferrer">Read Phase II Documentation →</a></div>
+            <div class="button-row"><a class="button" href="https://github.com/parthrohit22/kalyx/blob/main/docs/AI_INSPECTION_PHASE_II.md" target="_blank" rel="noopener noreferrer">Read Phase II Documentation →</a></div>
           </article>
           <article class="feature-card card card-hover reveal">
             <span class="feature-number">07</span>
