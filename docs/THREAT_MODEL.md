@@ -1,6 +1,8 @@
 # Threat Model
 
-KALYX has a narrow trust boundary. It provides local tamper-evident ledger verification for records it accepts. It does not provide source authentication, malware prevention, or complete host attestation.
+The Phase I system has a narrow trust boundary: local tamper-evident ledger verification for accepted execution records. It does not provide source authentication, malware prevention, or complete host attestation.
+
+The separate Phase II synthetic research prototype adds HMAC-SHA256 authentication of producer ledger receipts and claim/observation reconciliation with trusted local keys and expected run ID. This is not public-key attestation or independently enforced isolation; compromised keys/producers, incomplete observation and replay of an earlier valid snapshot within the same run remain outside its guarantees. See [Phase II scope and trust](AI_INSPECTION_PHASE_II.md#increment-2--authenticated-local-producer-receipts-current) and [architecture](ARCHITECTURE.md#phase-ii-research-architecture). The sections below describe Phase I.
 
 ## Assets
 

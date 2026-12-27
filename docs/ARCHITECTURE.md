@@ -1,8 +1,54 @@
 # KALYX Architecture
 
-KALYX v0.6.3 is organized as an integrity and anchoring workflow with thin interfaces. The core design goal is to keep verification, chaining, ingestion, detection, and anchor semantics in shared services so the CLI, FastAPI API, and Angular operations console all reflect the same backend behaviour.
+KALYX contains the preserved Phase I execution evidence architecture (v0.6.3) and a separately implemented Phase II synthetic AI execution assurance research track. The core design goal is to keep verification, chaining, ingestion, detection, and anchor semantics in shared services so the CLI, FastAPI API, and Angular operations console all reflect the same backend behaviour.
+
+## Phase II research architecture
+
+The AI execution assurance prototype is a **separate synthetic CLI track** on main, with the first experiment preserved at `v0.7.0-ai-inspection`. It does not extend the Phase I host API or dashboard. The scripted agent and mock record-service subprocess generate separate ledgers; neither is a deployed AI agent or an independently secured operating-system domain.
+
+```mermaid
+flowchart TD
+    subgraph Producers["Synthetic producers · same local OS account"]
+        A["Scripted agent"] --> CA["ActionEvent / claim"]
+        B["Mock service subprocess"] --> OB["ActionEvent / observation"]
+        CA --> CL[("Claim ledger")]
+        OB --> OL[("Observation ledger")]
+        CL --> CR["Claim HMAC receipt"]
+        OL --> OR["Observation HMAC receipt"]
+        CK["Claim key"] -. authenticates .-> CR
+        OK["Observation key"] -. authenticates .-> OR
+    end
+    CL --> CAP["Capture exact byte snapshots"]
+    OL --> CAP
+    CR --> AUTH["Verify receipts against snapshots"]
+    OR --> AUTH
+    CAP --> AUTH
+    Trusted["Trusted key directory<br/>expected run identity"] --> AUTH
+    AUTH -- "valid receipts" --> V["Reuse Phase I deterministic chain verifier"]
+    AUTH -- "invalid or missing" --> F["Fail closed: no verdicts"]
+    V -- "valid chains and schema" --> R["Correlate and reconcile<br/>run / action / resource / outcome"]
+    V -- "integrity failure" --> F
+    R --> X{"Run identity binding valid?"}
+    X -- Yes --> P["Evidence-linked report"]
+    X -- No --> F
+    P -. future only .-> Future["Independent retained checkpoint<br/>public-key signing and rollback resistance"]
+```
+
+| Component | Responsibility |
+|---|---|
+| `kalyx/ai_inspection/events.py` | Versioned event contract and append through the shared hash chain |
+| `kalyx/ai_inspection/mock_service.py` | Separate process observes its own fictional record operation and authenticates observation ledger |
+| `kalyx/ai_inspection/auth.py` | HMAC receipt generation, exact byte-snapshot authentication, expected run binding and strict review orchestration |
+| `kalyx/ai_inspection/review.py` | Verify captured ledgers with original verifier, reconcile run/action IDs within five minutes, link record evidence and report uncertainty |
+| `kalyx/ai_inspection/__main__.py` | Synthetic demo and offline review CLI; authenticated modes require separate key directory and run ID |
+
+**Trust distinction:** HMAC is shared-secret authentication, not a public digital signature. A holder of a producer's key can forge its receipt. The demo provides logical producer separation, not enforced OS isolation; evidence from compromised producers can still be dishonest or incomplete. A retained older valid receipt and snapshot for the same run can be replayed without an independently controlled checkpoint. No external anchor, production AI collector, automatic remediation, or real-model evaluation is implemented in Phase II.
+
+See [Phase II research methodology and commands](AI_INSPECTION_PHASE_II.md).
 
 ## Layered Architecture
+
+The following diagrams and component descriptions cover **Phase I**.
 
 ```mermaid
 flowchart TD

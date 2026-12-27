@@ -2,7 +2,17 @@
 
 KALYX tests cover the behaviors behind its integrity checks. Each section below shows what is checked, why it matters, and what is not covered yet.
 
-Run the suite:
+At the 27 December 2026 merged Phase II checkpoint, the backend suite passed 125 tests locally (89 original Phase I, 22 initial inspection, 14 authentication). Main CI passed after integration. Test counts describe software regression checks, not real-model accuracy or production assurance.
+
+## Phase II synthetic inspection and receipt tests
+
+- `kalyx/tests/test_ai_inspection.py`: six expected verdict scenarios, missing/duplicate/out-of-window evidence, event-schema validation, tampering and independent report recomputation.
+- `kalyx/tests/test_ai_auth.py`: HMAC receipts, missing/altered/swapped receipts, valid re-chained forgery, truncation, wrong keys, cross-run replay, event run binding and strict CLI failures.
+- No real AI, external anchor or production evaluation; same-run rollback resistance and key isolation remain future work.
+
+The remaining test sections describe Phase I behavior. See [Phase II research documentation](AI_INSPECTION_PHASE_II.md).
+
+Run the full suite:
 
 ```bash
 python3 -m pip install -e . pytest
