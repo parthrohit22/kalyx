@@ -14,6 +14,18 @@ KALYX is an early-stage product under active development. It currently runs from
 
 KALYX is not an EDR, SIEM, antivirus, malware blocker, or full host attestation system. It does not prevent attacks. Its purpose is evidence integrity and trust verification.
 
+## Project phases
+
+| Version | Scope | Verified result |
+|---|---|---|
+| [Phase I — dissertation baseline](https://github.com/parthrohit22/kalyx/tree/com668-dissertation-final) | Execution ledger, deterministic verification and Raspberry Pi checkpoint anchoring | 89 baseline Python tests |
+| [Phase II — frozen research prototype](https://github.com/parthrohit22/kalyx/tree/v0.7.0-ai-inspection) | Compare scripted agent claims against independently produced synthetic observations | 111 Python tests; six scenarios |
+| [Phase II — authenticated receipt increment](https://github.com/parthrohit22/kalyx/commit/716557d956406f4ddc84550c168fcff8d4af7700) | Separate producer HMAC receipts and strict offline verification | 125 Python tests locally; six scenarios reproduced |
+
+**Learn the research track:** [Phase II — AI execution assurance](https://kalyx-8s5v.vercel.app/#phase-ii) explains the claim/observation flow, test cases, version history and limitations. [Technical experiment documentation](https://github.com/parthrohit22/kalyx/blob/ai-inspection/docs/AI_INSPECTION_PHASE_II.md) includes runnable CLI examples.
+
+The Phase II results are synthetic research, not a live AI agent, external trust anchor, production security guarantee or measurement of real-model accuracy. Separate local HMAC keys do not establish independently controlled trust. Public-key identities and protection against same-run rollback remain future work. The architecture and original execution pipeline described below are **Phase I**.
+
 ---
 
 ## Problem
@@ -709,6 +721,8 @@ Want a deeper understanding of how KALYX works? Explore KALYX Learn, an interact
 🌐 **Visit KALYX Learn**
 https://kalyx-8s5v.vercel.app/
 
+**Phase II:** [AI execution assurance overview](https://kalyx-8s5v.vercel.app/#phase-ii) | [Research documentation](https://github.com/parthrohit22/kalyx/blob/ai-inspection/docs/AI_INSPECTION_PHASE_II.md)
+
 The site includes:
 
 - System Architecture
@@ -720,5 +734,6 @@ The site includes:
 - Security Boundaries
 - Product Roadmap
 - Future Enhancements
+- Phase II version timeline, six synthetic scenarios, authenticated receipts and research limitations
 
 If you’re evaluating KALYX or contributing to the project, KALYX Learn is the best place to understand the platform before exploring the source code.
