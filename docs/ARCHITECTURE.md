@@ -1,10 +1,10 @@
 # KALYX Architecture
 
-KALYX contains the preserved Phase I execution evidence architecture (v0.6.3) and a separately implemented Phase II synthetic AI execution assurance research track. The core design goal is to keep verification, chaining, ingestion, detection, and anchor semantics in shared services so the CLI, FastAPI API, and Angular operations console all reflect the same backend behaviour.
+KALYX contains the preserved Phase I execution evidence architecture (v0.6.3) and a separately implemented Phase II synthetic AI agent claim verification research track. The core design goal is to keep verification, chaining, ingestion, detection, and anchor semantics in shared services so the CLI, FastAPI API, and Angular operations console all reflect the same backend behaviour.
 
 ## Phase II research architecture
 
-The AI execution assurance prototype is a **separate synthetic CLI track** on main, with the first experiment preserved at `v0.7.0-ai-inspection`. It does not extend the Phase I host API or dashboard. The scripted agent and mock record-service subprocess generate separate ledgers; neither is a deployed AI agent or an independently secured operating-system domain.
+The AI agent claim verification prototype is a **separate synthetic CLI track** on main, with the first experiment preserved at `v0.7.0-ai-inspection`. It does not extend the Phase I host API or dashboard. The scripted agent and mock record-service subprocess generate separate ledgers; neither is a deployed AI agent or an independently secured operating-system domain.
 
 ```mermaid
 flowchart TD

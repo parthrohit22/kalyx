@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KALYX Learn — Execution Evidence Integrity Platform</title>
-  <meta name="description" content="Explore KALYX Phase I execution evidence integrity and Phase II AI execution assurance research: independent observations, authenticated receipts and explicit limits.">
-  <meta name="keywords" content="KALYX, execution evidence, AI execution assurance, authenticated receipts, HMAC, hash-chained ledger, deterministic verification, Raspberry Pi anchor, cybersecurity">
+  <title>KALYX Learn — Execution Evidence Research</title>
+  <meta name="description" content="Explore KALYX Phase I execution evidence integrity and Phase II AI agent claim verification research: independent observations, authenticated receipts and explicit limits.">
+  <meta name="keywords" content="KALYX, execution evidence, AI agent claim verification, authenticated receipts, HMAC, hash-chained ledger, deterministic verification, Raspberry Pi anchor, cybersecurity">
   <meta name="author" content="KALYX">
   <meta name="theme-color" content="#050816">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KALYX">
-  <meta property="og:title" content="KALYX — Execution Evidence Integrity Platform">
-  <meta property="og:description" content="Know when execution history can no longer be trusted.">
+  <meta property="og:title" content="KALYX — Execution Evidence Research">
+  <meta property="og:description" content="Independent evidence for assessing execution history and agent claims.">
   <meta property="og:url" content="https://kalyx-8s5v.vercel.app/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="KALYX — Execution Evidence Integrity Platform">
-  <meta name="twitter:description" content="Know when execution history can no longer be trusted.">
+  <meta name="twitter:title" content="KALYX — Execution Evidence Research">
+  <meta name="twitter:description" content="Independent evidence for assessing execution history and agent claims.">
   <link rel="canonical" href="https://kalyx-8s5v.vercel.app/">
   <style>
     :root {
@@ -576,11 +576,11 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy-wrap">
-          <div class="hero-kicker"><span class="pulse-dot" aria-hidden="true"></span>Execution Evidence Integrity Platform</div>
+          <div class="hero-kicker"><span class="pulse-dot" aria-hidden="true"></span>Execution Evidence Research</div>
           <h1 id="hero-title">KALYX</h1>
-          <p class="hero-subtitle">Execution Evidence Integrity Platform</p>
-          <p class="hero-tagline">Know when execution history can no longer be trusted.</p>
-          <p class="hero-copy">Phase I protects the continuity of execution history using hash-chained records and an external Raspberry Pi anchor. Phase II extends the research to AI actions, comparing what an agent claims with what a separate service observes.</p>
+          <p class="hero-subtitle">Execution Evidence Research</p>
+          <p class="hero-tagline">Independent evidence for assessing execution history and agent claims.</p>
+          <p class="hero-copy">KALYX began as research into changes to local execution records. Phase I uses hash-chained evidence and an external Raspberry Pi anchor. Phase II investigates AI agent claim verification through separately produced observations. The public prototype is synthetic and structured; automatic claim extraction and task completion verification remain research objectives.</p>
           <div class="button-row" aria-label="Explore KALYX">
             <a class="button button-primary" href="#phase-ii">Explore Phase II <span aria-hidden="true">↓</span></a>
             <a class="button" href="#workflow">Learn Phase I</a>
@@ -702,10 +702,10 @@
     <section class="section section-tight" id="phase-ii" aria-labelledby="phase-ii-title">
       <div class="container">
         <div class="section-head reveal">
-          <div class="eyebrow">Phase II / AI execution assurance</div>
+          <div class="eyebrow">Phase II / AI agent claim verification</div>
           <span class="badge badge-accent">RESEARCH PROTOTYPE · 27 DEC 2026</span>
           <h2 id="phase-ii-title" style="margin-top:16px">Separate the claim from the evidence.</h2>
-          <p class="lede">An AI might say it only read a customer record. An independent service might observe that it changed the record. KALYX compares those two histories, makes discrepancies visible, and says when it cannot establish what happened.</p>
+          <p class="lede">In the synthetic demonstration, a scripted agent can report a read while a separate service observes a write. KALYX compares the structured records, identifies discrepancies and reports insufficient evidence. It does not yet verify arbitrary agent reports or complete tasks.</p>
         </div>
         <div class="phase-versions reveal" aria-label="Version history and automated test results">
           <article class="phase-version card"><span class="preview-label">Phase I · preserved</span><strong>89</strong><h3>Dissertation baseline tests</h3><p>Execution logs, deterministic verification and Raspberry Pi anchoring.</p><a href="https://github.com/parthrohit22/kalyx/tree/com668-dissertation-final" target="_blank" rel="noopener noreferrer">Frozen dissertation tag ↗</a></article>
@@ -744,7 +744,7 @@ python -m pip install -e . pytest httpx
 python -m kalyx.ai_inspection auth-demo --output-dir logs/auth-demo-01 --key-dir logs/auth-keys-01 --run-id research-run-01
 python -m kalyx.ai_inspection auth-review --output-dir logs/auth-demo-01 --key-dir logs/auth-keys-01 --run-id research-run-01
 python -m pytest -q</code></pre></div>
-        <div class="nuance-callout reveal"><span class="icon" aria-hidden="true">→</span><p><strong>Next research gate:</strong> independently held public-key signing identities and an external retained checkpoint to detect same-run rollback. Test in isolation before any cloud or live-model integration.</p></div>
+        <div class="nuance-callout reveal"><span class="icon" aria-hidden="true">→</span><p><strong>Research directions:</strong> automatic claim extraction and task contracts, independently held public-key signing identities, and an external retained checkpoint to detect same-run rollback. Evaluate these in controlled environments before making production claims.</p></div>
         <div class="button-row reveal"><a class="button button-primary" href="https://github.com/parthrohit22/kalyx/tree/main/kalyx/ai_inspection" target="_blank" rel="noopener noreferrer">Explore Phase II source ↗</a><a class="button" href="https://github.com/parthrohit22/kalyx/blob/main/docs/AI_INSPECTION_PHASE_II.md" target="_blank" rel="noopener noreferrer">Read research documentation ↗</a><a class="button" href="#architecture">Original Phase I architecture ↓</a></div>
       </div>
     </section>
@@ -1168,7 +1168,7 @@ python -m pytest -q</code></pre></div>
         <div class="section-head reveal">
           <div class="eyebrow">Technical reference</div>
           <h2 id="documentation-title">Technical Documentation</h2>
-          <p class="lede">KALYX Learn provides the product overview. The original Phase I documents remain distinct from the separately implemented Phase II CLI research track on main.</p>
+          <p class="lede">KALYX Learn provides the research and implementation overview. The original Phase I documents remain distinct from the separately implemented Phase II CLI research track on main.</p>
         </div>
         <div class="feature-grid">
           <article class="feature-card card card-hover reveal">
@@ -1203,7 +1203,7 @@ python -m pytest -q</code></pre></div>
           </article>
           <article class="feature-card card card-hover reveal">
             <span class="feature-number">06 / PHASE II</span>
-            <h3>AI Execution Assurance</h3>
+            <h3>AI Agent Claim Verification</h3>
             <p>Research question, CLI experiment, receipt authentication, verified results and limitations.</p>
             <div class="button-row"><a class="button" href="https://github.com/parthrohit22/kalyx/blob/main/docs/AI_INSPECTION_PHASE_II.md" target="_blank" rel="noopener noreferrer">Read Phase II Documentation →</a></div>
           </article>
@@ -1233,10 +1233,10 @@ python -m pytest -q</code></pre></div>
 
     <section class="section section-tight" id="status" aria-labelledby="status-title">
       <div class="container">
-        <div class="section-head reveal"><div class="eyebrow">15 / Product status</div><h2 id="status-title">Working product. Early stage.</h2><p class="lede">KALYX is source-distributed. Phase I remains the frozen dissertation prototype; Phase II is active, separately versioned research using a synthetic service. Neither is packaged as a production assurance service.</p></div>
+        <div class="section-head reveal"><div class="eyebrow">15 / Research status</div><h2 id="status-title">Source-available research prototypes.</h2><p class="lede">KALYX is source-distributed. Phase I remains the frozen dissertation prototype; Phase II is active, separately versioned research using a synthetic service. Neither is packaged as a production assurance service.</p></div>
         <div class="status-layout">
           <article class="status-card card reveal"><h3>Phase I / preserved</h3><ul><li>Host FastAPI API</li><li>CLI</li><li>Angular operations console</li><li>Local ledger and checkpoint services</li><li>Raspberry Pi anchor service</li></ul></article>
-          <article class="status-card card reveal"><h3>Phase II / active research</h3><ul><li>Versioned synthetic claim and observation records</li><li>Separate producer HMAC receipts and strict offline review</li><li>125 locally passing tests at the recorded checkpoint</li><li>Next: public-key identities, retained external checkpoints and rollback resistance</li></ul></article>
+          <article class="status-card card reveal"><h3>Phase II / active research</h3><ul><li>Versioned synthetic claim and observation records</li><li>Separate producer HMAC receipts and strict offline review</li><li>125 locally passing tests at the recorded checkpoint</li><li>Next: automatic claim extraction, task contracts, public-key identities and retained external checkpoints</li></ul></article>
         </div>
       </div>
     </section>
@@ -1258,7 +1258,7 @@ python -m pytest -q</code></pre></div>
   </main>
 
   <footer>
-    <div class="container footer-row"><span>KALYX · Execution Evidence Integrity Platform · Phase I preserved · Phase II research prototype.</span><a href="#top">Back to top ↑</a></div>
+    <div class="container footer-row"><span>KALYX · Execution Evidence Research · Phase I preserved · Phase II research prototype.</span><a href="#top">Back to top ↑</a></div>
   </footer>
 
   <script>

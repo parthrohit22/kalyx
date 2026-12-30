@@ -1,13 +1,15 @@
-# KALYX Phase II — AI execution assurance
+# KALYX Phase II — AI agent claim verification
 
 **Status:** local synthetic research prototype, merged to main via PR #33; not production-ready. The initial frozen research prototype is tagged `v0.7.0-ai-inspection`. See the [Phase II architecture and flowchart](ARCHITECTURE.md#phase-ii-research-architecture).
 **Baseline:** the existing annotated tag com668-dissertation-final, commit
 a4ac24bada70f7f57979d17bd8d2aa9051ac892f. Phase I remains unchanged.
 
-## Question
+## Research question
 
 Can KALYX identify discrepancies between an AI tool's claim and independently
 observed actions while clearly admitting when the evidence is inadequate?
+
+The public prototype verifies structured action claims. Automatic extraction from natural-language reports and verification of complete tasks remain research objectives.
 
 This first experiment uses no AI provider, customer data, cloud account, network
 service or Raspberry Pi. The agent is scripted. A separate Python process
@@ -17,7 +19,7 @@ the claimed action or claimed outcome as an audit entry.
 
 ## Run
 
-From this worktree on Python 3.11 (the original project supports Python 3.10+):
+From a source checkout on Python 3.11 (the original project supports Python 3.10+):
 
     python -m pip install -e . pytest httpx
     python -m kalyx.ai_inspection demo --output-dir logs/ai-demo-01
