@@ -1,4 +1,4 @@
-# KALYX
+# KALYX: AI Agent Claim Verification
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
@@ -6,11 +6,11 @@
 ![Testing](https://img.shields.io/badge/Tests-pytest-0A7F42?style=flat-square)
 ![Ledger](https://img.shields.io/badge/Ledger-Hash--Chained%20JSONL-111827?style=flat-square)
 
-**Execution Evidence Integrity & AI Execution Assurance Research**
+**Research into tamper-evident execution evidence and AI agent claim verification**
 
-KALYX is a tamper-evident execution evidence system and an experimental AI action assurance research project. Phase I captures, verifies and externally anchors execution history. Phase II compares an agent’s claims against separately produced observations and authenticates local evidence receipts.
+KALYX began as a university dissertation project investigating how to detect changes to execution history when local records cannot be trusted. Phase I implements hash-chained records, deterministic verification and external checkpoint anchoring. Phase II extends this research to AI agent claim verification: comparing reported actions with observations produced separately by the system that performed them.
 
-KALYX is an early-stage product under active development. It currently runs from a source checkout and is intended for local or controlled environments.
+The public repository contains the preserved dissertation baseline and a synthetic, structured-claim verification prototype. It runs locally from source. Ongoing research into real-agent integration, automatic claim extraction and task completion verification is not part of the public prototype.
 
 KALYX is not an EDR, SIEM, antivirus, malware blocker, or full host attestation system. It does not prevent attacks. Its purpose is evidence integrity and trust verification.
 
@@ -22,15 +22,15 @@ KALYX is not an EDR, SIEM, antivirus, malware blocker, or full host attestation 
 | [Phase II — frozen research prototype](https://github.com/parthrohit22/kalyx/tree/v0.7.0-ai-inspection) | Compare scripted agent claims against independently produced synthetic observations | 111 Python tests; six scenarios |
 | [Phase II — authenticated receipt increment](https://github.com/parthrohit22/kalyx/commit/716557d956406f4ddc84550c168fcff8d4af7700) | Separate producer HMAC receipts and strict offline verification | 125 Python tests locally; six scenarios reproduced |
 
-**Learn the research track:** [Phase II — AI execution assurance](https://kalyx-8s5v.vercel.app/#phase-ii) explains the claim/observation flow, test cases, version history and limitations. [Technical experiment documentation](docs/AI_INSPECTION_PHASE_II.md) includes runnable CLI examples.
+**Learn the research track:** [Phase II — AI agent claim verification](https://kalyx-8s5v.vercel.app/#phase-ii) explains the claim/observation flow, test cases, version history and limitations. [Technical experiment documentation](docs/AI_INSPECTION_PHASE_II.md) includes runnable CLI examples.
 
-The Phase II results are synthetic research, not a live AI agent, external trust anchor, production security guarantee or measurement of real-model accuracy. Separate local HMAC keys do not establish independently controlled trust. Public-key identities and protection against same-run rollback remain future work. The original Phase I runtime remains available and its dissertation tag is unchanged. Phase II has been merged as a separate CLI research track, not integrated into the original operations console.
+The published Phase II results come from synthetic experiments. They do not establish real-agent accuracy, independently controlled trust or production security guarantees. Separate local HMAC keys do not establish independently controlled trust. Public-key identities and protection against same-run rollback remain future work. The original Phase I runtime remains available and its dissertation tag is unchanged. Phase II has been merged as a separate CLI research track, not integrated into the original operations console.
 
 ---
 
-## Phase II — AI execution assurance (research)
+## Phase II — AI agent claim verification (research)
 
-The next research question is whether an AI's reported action agrees with evidence from the system that performed it. A scripted agent might claim it read a record while the separate mock service actually observed a write. KALYX preserves both histories and reports the discrepancy, rather than trusting either story blindly.
+The research question is whether an AI agent’s report agrees with evidence from the system that performed the action. In the public demonstration, a scripted agent may report a read while a separate mock service records a write. KALYX preserves both records and reports the discrepancy or insufficient evidence. This tests structured action claims, not the truth of an entire natural-language response or completion of an arbitrary task.
 
 ### Phase II architecture
 
@@ -784,7 +784,7 @@ Frontend configuration is visible in built JavaScript. Do not treat it as secret
 
 ---
 
-## Product Status
+## Research and implementation status
 
 KALYX is distributed as source, not a production service. Phase I provides the host API, CLI, Angular console, local integrity and Raspberry Pi anchor services. Phase II adds the separate synthetic research CLI for evidence reconciliation and HMAC-authenticated receipts. Security hardening, independently controlled checkpoints, public-key identities, real-agent integration and scale testing remain research work.
 
@@ -793,6 +793,9 @@ KALYX is distributed as source, not a production service. Phase I provides the h
 ## Roadmap
 
 Planned Phase II research:
+
+- Automatic extraction of verifiable claims from agent reports, with explicit uncertainty
+- Task contracts and independent evidence for assessing task completion
 
 - Independently held public-key signing identities and verifier-only public keys
 - Retained external checkpoint with monotonic run progress to detect same-run rollback
@@ -810,14 +813,13 @@ Planned Phase I product work:
 
 ---
 
-## 📘 KALYX Learn
+## KALYX Learn
 
-Want a deeper understanding of how KALYX works? Explore KALYX Learn, an interactive documentation site covering the platform architecture, execution evidence model, integrity verification workflow, trust model, Raspberry Pi anchoring, detection engine, APIs, roadmap, and future vision.
+KALYX Learn provides an interactive introduction to the architecture, evidence model, verification workflow, trust boundaries, APIs and research roadmap.
 
-🌐 **Visit KALYX Learn**
-https://kalyx-8s5v.vercel.app/
+**[Open KALYX Learn](https://kalyx-8s5v.vercel.app/)**
 
-**Phase II:** [AI execution assurance overview](https://kalyx-8s5v.vercel.app/#phase-ii) | [Research documentation](docs/AI_INSPECTION_PHASE_II.md)
+**Phase II:** [AI agent claim verification overview](https://kalyx-8s5v.vercel.app/#phase-ii) | [Research documentation](docs/AI_INSPECTION_PHASE_II.md)
 
 The site includes:
 
@@ -832,4 +834,4 @@ The site includes:
 - Future Enhancements
 - Phase II version timeline, six synthetic scenarios, authenticated receipts and research limitations
 
-If you’re evaluating KALYX or contributing to the project, KALYX Learn is the best place to understand the platform before exploring the source code.
+For a technical reference, use the repository documentation linked above.
